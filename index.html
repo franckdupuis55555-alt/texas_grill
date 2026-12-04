@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas GrillZ | Barbecue & Grill</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="#accueil" class="logo">
+            <img src="images/logo.jpg" alt="Texas GrillZ">
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale" aria-label="Ouvrir le menu de navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navigation-principale">
+            <a href="#accueil">Accueil</a>
+            <a href="#carte">Notre carte</a>
+            <a href="#histoire">Notre univers</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#restaurants">Nos restaurants</a>
+        </nav>
+    </header>
+
+    <main>
+
+       <section id="accueil" class="hero">
+        <video class="hero-fire" autoplay muted loop playsinline aria-hidden="true">
+    <source src="videos/flammes.mp4" type="video/mp4">
+</video>
+    <div class="hero-content">
+
+        <p class="hero-label">
+            EST. 2017 · BARBECUE & GRILL
+        </p>
+
+        <h1>
+            LE VRAI GOÛT DU GRILL.
+            <span>L'ESPRIT TEXAS.</span>
+        </h1>
+
+        <p class="hero-description">
+            Burgers généreux, viandes grillées
+            et saveurs barbecue.
+            Bienvenue chez Texas GrillZ.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#carte" class="btn">
+                DÉCOUVRIR NOTRE CARTE
+            </a>
+
+            <a href="#restaurants" class="btn btn-secondary">
+                NOS RESTAURANTS
+            </a>
+        </div>
+
+    </div>
+</section>
+
+        <section id="histoire">
+            <h2>BIENVENUE CHEZ TEXAS GRILLZ</h2>
+            <p>
+                Découvrez notre univers inspiré du barbecue
+                texan, nos burgers et nos grillades.
+            </p>
+        </section>
+
+        
+<section id="carte">
+
+    <h2>NOTRE CARTE</h2>
+
+    <p class="carte-intro">
+        Découvrez les spécialités et les saveurs
+        authentiques de Texas GrillZ.
+    </p>
+
+    
+<div class="filtres filtres-principaux">
+
+    <button class="filtre actif" data-categorie="grillades">
+        Grillades BBQ
+    </button>
+
+    <button class="filtre" data-categorie="burgers">
+        Burgers
+    </button>
+
+    <button class="filtre" data-categorie="mix-grill">
+        Mix Grill
+    </button>
+
+    <button class="filtre" data-categorie="brochettes">
+        Brochettes
+    </button>
+
+    <button class="filtre" data-categorie="plats">
+        Plats
+    </button>
+
+    <button class="filtre" data-categorie="garnitures">
+        Garnitures
+    </button>
+
+    <button class="filtre" data-categorie="boissons">
+        Boissons
+    </button>
+
+</div>
+
+<div class="filtres filtres-boissons" id="filtres-boissons" aria-label="Catégories de boissons" hidden>
+    <button class="filtre actif" data-sous-categorie="cocktails">
+        Cocktails
+    </button>
+
+    <button class="filtre" data-sous-categorie="bieres">
+        Bières
+    </button>
+
+    <button class="filtre" data-sous-categorie="aperitifs">
+        Apéritifs et spiritueux
+    </button>
+
+    <button class="filtre" data-sous-categorie="vins">
+        Vins
+    </button>
+</div>
+
+
+    <div class="plats" id="liste-plats">
+        <!-- Les produits seront ajoutés par JavaScript -->
+    </div>
+
+</section>
+           
+         
+<section id="galerie">
+
+    <h2>NOTRE GALERIE</h2>
+
+    <p class="galerie-intro">
+        Découvrez l'univers Texas GrillZ,
+        nos grillades, nos burgers et nos restaurants.
+    </p>
+
+    <div class="galerie-container">
+
+        <div class="galerie-item">
+            <img src="images/galerie/plat-1.jpg"
+                 alt="Plateau de grillades Texas GrillZ">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/plat-2.jpg"
+                 alt="Assortiment de viandes grillées">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/burger-1.jpg"
+                 alt="Burger Texas au cheddar">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/burger-2.jpg"
+                 alt="Burger double steak">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/barbecue.jpg"
+                 alt="Cuisson des viandes au barbecue">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/steak.jpg"
+                 alt="Steak accompagné de tagliatelles">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/restaurant-1.jpg"
+                 alt="Restaurant Texas GrillZ">
+        </div>
+
+        <div class="galerie-item">
+            <img src="images/galerie/restaurant-2.jpg"
+                 alt="Terrasse Texas GrillZ">
+        </div>
+
+    </div>
+
+</section>
+    
+   
+<!-- FENETRE D'AGRANDISSEMENT -->
+
+<div class="lightbox" id="lightbox">
+
+    <button class="fermer-lightbox" id="fermer-lightbox">
+        &times;
+    </button>
+
+    <img src="" alt="Photo agrandie" id="image-agrandie">
+
+</div>
+
+      
+<section id="restaurants">
+
+    <h2>NOS RESTAURANTS</h2>
+
+    <p class="restaurants-intro">
+        Retrouvez Texas GrillZ dans quatre quartiers
+        d'Abidjan et profitez de nos spécialités BBQ.
+    </p>
+
+    <div class="restaurants-container">
+
+        <!-- YOPougon -->
+
+        <article class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/galerie/barbecue.jpg"
+                     alt="Texas GrillZ Yopougon">
+            </div>
+
+            <div class="restaurant-info">
+                <span class="restaurant-tag">YOPOUGON</span>
+
+                <h3>Texas GrillZ Maroc</h3>
+
+                <p>Situé dans le quartier Maroc, à Yopougon.</p>
+
+                <h4>Horaires</h4>
+                <p>Lundi - Jeudi : 12h00 - 23h00</p>
+                <p>Vendredi - Dimanche : 12h00 - 00h00</p>
+
+                <a href="tel:+2250777450000" class="restaurant-btn">
+                    Appeler le restaurant
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Texas+GrillZ+Maroc+Yopougon+Abidjan"
+                   target="_blank" class="maps-btn">
+                    Voir sur Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- COCODY -->
+
+        <article class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/galerie/cocody.jpg "
+                     alt="Texas GrillZ Cocody">
+            </div>
+
+            <div class="restaurant-info">
+                <span class="restaurant-tag">COCODY</span>
+
+                <h3>Texas GrillZ Cité des Arts</h3>
+
+                <p>Un établissement apprécié pour son ambiance et son service.</p>
+
+                <h4>Horaires</h4>
+                <p>Lundi - Jeudi : 12h00 - 23h30</p>
+                <p>Vendredi - Samedi : 12h00 - 00h00</p>
+                <p>Dimanche : 12h00 - 23h30</p>
+
+                <a href="tel:+2250777970097" class="restaurant-btn">
+                    Appeler le restaurant
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Texas+GrillZ+Cite+des+Arts+Cocody+Abidjan"
+                   target="_blank" class="maps-btn">
+                    Voir sur Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- RIVIERA -->
+
+        <article class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/galerie/restaurant-2.webp"
+                     alt="Texas GrillZ Riviera Jardin">
+            </div>
+
+            <div class="restaurant-info">
+                <span class="restaurant-tag">RIVIERA</span>
+
+                <h3>Texas GrillZ Riviera Jardin</h3>
+
+                <p>Profitez d'une grande terrasse et d'une ambiance conviviale.</p>
+
+                <h4>Horaires</h4>
+                <p>Lundi - Jeudi : 12h00 - 23h30</p>
+                <p>Vendredi - Dimanche : 12h00 - 00h00</p>
+
+                <a href="tel:+2250777595947" class="restaurant-btn">
+                    Appeler le restaurant
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Texas+GrillZ+Riviera+Jardin+Abidjan"
+                   target="_blank" class="maps-btn">
+                    Voir sur Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- ZONE 4 -->
+
+        <article class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/galerie/restaurant-1.jpg"
+                     alt="Texas GrillZ Zone 4">
+            </div>
+
+            <div class="restaurant-info">
+                <span class="restaurant-tag">ZONE 4</span>
+
+                <h3>Texas GrillZ Zone 4</h3>
+
+                <p>Profitez également de notre service au volant.</p>
+
+                <h4>Horaires</h4>
+                <p>Vendredi - Samedi : fermeture à 00h30</p>
+                <p>Autres horaires : à confirmer.</p>
+
+                <a href="tel:+2250703090909" class="restaurant-btn">
+                    Appeler le restaurant
+                </a>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Texas+GrillZ+Zone+4+Abidjan"
+                   target="_blank" class="maps-btn">
+                    Voir sur Google Maps
+                </a>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+<!-- SECTION CONTACT -->
+
+<section id="contact">
+
+    <h2>CONTACTEZ-NOUS</h2>
+
+    <p class="contact-intro">
+        Une question ou une envie de grillades ?
+        Contactez directement l'un de nos restaurants.
+    </p>
+
+    <div class="contact-container">
+
+        <!-- YOPOUGON -->
+
+        <div class="contact-card">
+            <h3>Texas GrillZ Maroc</h3>
+            <p>Yopougon</p>
+            <p>07 77 45 0000</p>
+
+            <a href="tel:+2250777450000" class="contact-call">
+                Appeler
+            </a>
+
+            <a href="https://wa.me/2250777450000"
+               target="_blank" class="contact-whatsapp">
+                WhatsApp
+            </a>
+        </div>
+
+        <!-- COCODY -->
+
+        <div class="contact-card">
+            <h3>Texas GrillZ Cité des Arts</h3>
+            <p>Cocody</p>
+            <p>07 77 97 0097</p>
+
+            <a href="tel:+2250777970097" class="contact-call">
+                Appeler
+            </a>
+
+            <a href="https://wa.me/2250777970097"
+               target="_blank" class="contact-whatsapp">
+                WhatsApp
+            </a>
+        </div>
+
+        <!-- RIVIERA -->
+
+        <div class="contact-card">
+            <h3>Texas GrillZ Riviera Jardin</h3>
+            <p>Riviera</p>
+            <p>07 77 59 5947</p>
+
+            <a href="tel:+2250777595947" class="contact-call">
+                Appeler
+            </a>
+
+            <a href="https://wa.me/2250777595947"
+               target="_blank" class="contact-whatsapp">
+                WhatsApp
+            </a>
+        </div>
+
+        <!-- ZONE 4 -->
+
+        <div class="contact-card">
+            <h3>Texas GrillZ Zone 4</h3>
+            <p>Zone 4</p>
+            <p>07 03 09 0909</p>
+
+            <a href="tel:+2250703090909" class="contact-call">
+                Appeler
+            </a>
+
+            <a href="https://wa.me/2250703090909"
+               target="_blank" class="contact-whatsapp">
+                WhatsApp
+            </a>
+        </div>
+
+    </div>
+
+    <div class="contact-general">
+        <h3>Une envie de Texas GrillZ ?</h3>
+        <p>Écrivez-nous directement sur WhatsApp.</p>
+
+        <a href="https://wa.me/2250777450000?text=Bonjour%20Texas%20GrillZ%2C%20je%20souhaite%20avoir%20des%20informations."
+           target="_blank">
+            Nous contacter sur WhatsApp
+        </a>
+    </div>
+
+</section>
+
+
+    
+<!-- PIED DE PAGE TEXAS GRILLZ -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- IDENTITE -->
+
+        <div class="footer-brand">
+            <img src="images/logo.jpg" alt="Logo Texas GrillZ">
+
+            <h3>TEXAS GRILLZ</h3>
+
+            <p>
+                Depuis 2017, découvrez nos burgers généreux,
+                nos viandes grillées et nos saveurs barbecue.
+            </p>
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="footer-links">
+            <h3>Navigation</h3>
+
+            <a href="#accueil">Accueil</a>
+            <a href="#carte">Notre carte</a>
+            <a href="#univers">Notre univers</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#restaurants">Nos restaurants</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <!-- RESEAUX SOCIAUX -->
+
+        <div class="social-links">
+    <h3>Suivez-nous</h3>
+
+    <a href="https://www.facebook.com/p/Texas-GrillZ-100068946285002/?locale=fr_FR" target="_blank">
+        <i class="fab fa-facebook"></i>
+        Facebook
+    </a>
+
+    <a href="https://www.instagram.com/texasgrillz/" target="_blank">
+        <i class="fab fa-instagram"></i>
+        Instagram
+    </a>
+
+    <a href="https://www.tiktok.com/@texasgrillz" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        TikTok
+    </a>
+</div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Texas GrillZ. Tous droits réservés.</p>
+        <p>EST. 2017 · BARBECUE & GRILL</p>
+    </div>
+
+</footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

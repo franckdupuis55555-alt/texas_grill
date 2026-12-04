@@ -1,0 +1,1585 @@
+
+/* =========================
+   TEXAS GRILLZ
+   DESIGN PRINCIPAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f7f3;
+    color: #171722;
+}
+
+/* COULEURS */
+
+:root {
+    --noir: #160D0A;
+    --fond-secondaire: #24100B;
+    --rouge: #ff3c00;
+    --orange: #FF6D00;
+    --braise: #FFB300;
+    --blanc: #FFFFFF;
+    --texte-secondaire: #D6C5B8;
+    --degrade-feu: linear-gradient(
+        135deg,
+        #FF3D00,
+        #FF6D00,
+        #FFB300
+    );
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 85px;
+    background: var(--noir);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    width: 85px;
+    height: 65px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--dore);
+}
+
+/* ACCUEIL */
+
+.hero {
+    min-height: 680px;
+    position: relative;
+overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 5, 3, 0.95) 0%,
+            rgba(10, 5, 3, 0.75) 45%,
+            rgba(10, 5, 3, 0.25) 100%
+        ),
+        url("../images/côtes de porcs.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+
+    padding: 60px 10%;
+    color: var(--blanc);
+}
+
+
+.hero-content p:first-child {
+    color: var(--dore);
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--rouge);
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero-fire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    mix-blend-mode: screen;
+    opacity: 0.5;
+    filter: saturate(1.15) contrast(1.08);
+    pointer-events: none;
+    z-index: 0;
+    animation: hero-fire-drift 24s ease-in-out infinite alternate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(10, 5, 3, 0.5) 0%, rgba(10, 5, 3, 0.22) 50%, rgba(10, 5, 3, 0.04) 100%),
+        linear-gradient(0deg, rgba(10, 5, 3, 0.38), transparent 45%);
+}
+
+@keyframes hero-fire-drift {
+    from {
+        transform: scale(1.04) translate3d(-0.4%, 0, 0);
+    }
+
+    to {
+        transform: scale(1.1) translate3d(0.4%, -0.5%, 0);
+    }
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .hero-fire {
+        opacity: 0.32;
+    }
+
+    .hero::after {
+        background:
+            linear-gradient(90deg, rgba(10, 5, 3, 0.58), rgba(10, 5, 3, 0.28)),
+            linear-gradient(0deg, rgba(10, 5, 3, 0.4), transparent 50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-fire {
+        display: none;
+        animation: none;
+    }
+
+    .hero-content {
+        animation: none;
+    }
+}
+/* BOUTON */
+
+.btn {
+    display: inline-block;
+    background: var(--rouge);
+    color: var(--blanc);
+    padding: 16px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dore);
+    color: var(--noir);
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 900;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--rouge);
+    margin: 15px auto;
+}
+
+/* CARTE */
+
+#carte {
+    background: #ffffff;
+}
+
+#carte > h3 {
+    margin: 35px 0 25px;
+    color: var(--rouge);
+}
+
+.plats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.plats article {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.plats article:hover {
+    transform: translateY(-8px);
+}
+
+.plats img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.plats h3 {
+    padding: 18px 18px 8px;
+    font-size: 20px;
+}
+
+.plats p {
+    padding: 0 18px 15px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.plats strong {
+    display: block;
+    padding: 0 18px 22px;
+    color: var(--rouge);
+    font-size: 18px;
+}
+
+/* GALERIE ET RESTAURANTS */
+
+#galerie {
+    background: #f1efeb;
+}
+
+#restaurants {
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+/* FOOTER */
+
+footer {
+    background: #0d0e14;
+    color: var(--blanc);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    color: var(--rouge);
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 10px;
+    color: #ccc;
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    section:not(.hero) {
+        padding: 55px 6%;
+    }
+
+    .plats {
+        grid-template-columns: 1fr;
+    }
+
+    .plats img {
+        height: 250px;
+    }
+        /* AMELIORATION DE L'ACCUEIL SUR MOBILE */
+
+    .hero {
+        min-height: 560px;
+        background-position: center;
+        padding: 50px 7%;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content .hero-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 9vw, 52px);
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        width: auto;
+        text-align: center;
+    }
+}
+
+
+/* ==========================
+   CARTE INTERACTIVE
+========================== */
+
+.carte-intro {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.filtres {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 40px;
+}
+
+.filtres[hidden] {
+    display: none;
+}
+
+.filtre {
+    padding: 12px 22px;
+    border: 2px solid #c51f3a;
+    background: white;
+    color: #c51f3a;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filtre:hover,
+.filtre.actif {
+    background: #c51f3a;
+    color: white;
+}
+
+.produit-infos {
+    padding: 18px;
+}
+
+.produit-infos h3 {
+    padding: 0 0 10px;
+}
+
+.produit-infos p {
+    padding: 0 0 15px;
+    min-height: 65px;
+}
+
+.produit-infos strong {
+    padding: 0;
+    color: #c51f3a;
+    font-size: 17px;
+}
+
+#liste-plats article {
+    animation: apparition 0.35s ease;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .filtres {
+        gap: 8px;
+    }
+
+    .filtre {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================
+   GALERIE TEXAS GRILLZ
+========================== */
+
+#galerie {
+    background: #11121a;
+    color: white;
+}
+
+.galerie-intro {
+    color: #ccc;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.galerie-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.galerie-item {
+    height: 250px;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.galerie-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.galerie-item:hover img {
+    transform: scale(1.1);
+}
+
+.galerie-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(197, 31, 58, 0);
+    transition: 0.3s;
+}
+
+.galerie-item:hover::after {
+    background: rgba(197, 31, 58, 0.18);
+}
+
+.galerie-item::after {
+    pointer-events: none;
+}
+@media (max-width: 900px) {
+    .galerie-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .galerie-container {
+        grid-template-columns: 1fr;
+    }
+
+    .galerie-item {
+        height: 260px;
+    }
+}
+
+/* ==========================
+   AGRANDISSEMENT DES PHOTOS
+========================== */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.fermer-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    z-index: 10001;
+    pointer-events: auto;
+}
+
+.fermer-lightbox:hover {
+    color: #c51f3a;
+}
+
+
+
+/* ==========================
+   NOS RESTAURANTS
+========================== */
+
+#restaurants {
+    background: #151722;
+    color: white;
+}
+
+.restaurants-intro {
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.restaurants-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1150px;
+    margin: 40px auto 0;
+}
+
+.restaurant-card {
+    background: #ffffff;
+    color: #171722;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+}
+
+.restaurant-image {
+    height: 230px;
+    overflow: hidden;
+}
+
+.restaurant-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.restaurant-card:hover img {
+    transform: scale(1.06);
+}
+
+.restaurant-info {
+    padding: 25px;
+}
+
+.restaurant-tag {
+    color: #c51f3a;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.restaurant-info h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.restaurant-info p {
+    color: #666;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+.restaurant-info h4 {
+    margin: 20px 0 10px;
+    color: #151722;
+}
+
+.restaurant-btn,
+.maps-btn {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    margin-top: 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.restaurant-btn {
+    background: #c51f3a;
+    color: white;
+}
+
+.restaurant-btn:hover {
+    background: #99172d;
+}
+
+.maps-btn {
+    border: 2px solid #c51f3a;
+    color: #c51f3a;
+}
+
+.maps-btn:hover {
+    background: #c51f3a;
+    color: white;
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 768px) {
+
+    .restaurants-container {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-image {
+        height: 220px;
+    }
+
+}
+
+
+/* TITRE DE LA SECTION RESTAURANTS */
+
+#restaurants > h2 {
+    display: block;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 auto 15px;
+    padding-top: 50px;
+}
+
+#restaurants > h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #c51f3a;
+    margin: 15px auto 0;
+    border-radius: 5px;
+}
+
+#restaurants .restaurants-intro {
+    display: block;
+    color: #cccccc;
+    text-align: center;
+    font-size: 16px;
+    margin: 20px auto 40px;
+    max-width: 650px;
+}
+
+
+/* ==========================
+   SECTION CONTACT
+========================== */
+
+#contact {
+    background: #ffffff;
+    color: #151722;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+#contact > h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#contact > h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #c51f3a;
+    margin: 15px auto;
+}
+
+.contact-intro {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.contact-card {
+    background: #151722;
+    color: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+}
+
+.contact-card h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: #cccccc;
+    margin: 10px 0;
+}
+
+.contact-call,
+.contact-whatsapp {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 10px 4px 0;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-call {
+    background: #c51f3a;
+    color: white;
+}
+
+.contact-whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.contact-general {
+    margin: 50px auto 0;
+    padding: 35px 20px;
+    background: #f4f4f4;
+    border-radius: 12px;
+}
+
+.contact-general a {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    #contact {
+        padding: 50px 5%;
+    }
+
+    #contact > h2 {
+        font-size: 25px;
+    }
+}
+
+
+/* ESPACEMENT DES BOUTONS CONTACT */
+
+.contact-call,
+.contact-whatsapp {
+    display: inline-block;
+    margin: 10px 8px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    min-width: 130px;
+    text-align: center;
+}
+
+.contact-call {
+    background: #c51f3a;
+    color: white;
+}
+
+.contact-whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+
+/* ==========================
+   PIED DE PAGE
+========================== */
+
+.footer {
+    background: #11131e;
+    color: white;
+    padding: 60px 8% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.footer-brand img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.footer h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.footer-brand h3 {
+    color: #c51f3a;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    color: #bbbbbb;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.footer-links a,
+.footer-social a {
+    display: block;
+    color: #bbbbbb;
+    text-decoration: none;
+    margin-bottom: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+    color: #c51f3a;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333541;
+    margin-top: 45px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom p {
+    color: #999999;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+.social-links a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+.social-links i {
+    font-size: 22px;
+    margin-right: 10px;
+}
+
+.social-links a:hover {
+    color: #c51f3a;
+    transform: translateX(5px);
+}
+
+
+
+/* ==========================
+   IDENTITE VISUELLE TEXAS GRILLZ
+   THEME FEU ET BRAISES
+========================== */
+
+/* FONDS GENERAUX */
+
+body {
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+header {
+    background: var(--fond-secondaire);
+    border-bottom: 2px solid var(--orange);
+}
+
+nav a:hover {
+    color: var(--braise);
+}
+
+/* TITRES */
+
+section h2 {
+    color: var(--blanc);
+}
+
+section h2::after {
+    background: var(--degrade-feu);
+}
+
+/* ACCUEIL */
+
+.hero {
+    background-color: var(--noir);
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+/* BOUTONS */
+
+.btn,
+.restaurant-btn {
+    background: var(--degrade-feu);
+    color: var(--blanc);
+    border: none;
+}
+
+.btn:hover,
+.restaurant-btn:hover {
+    background: var(--braise);
+    color: var(--noir);
+    box-shadow: 0 0 18px rgba(255, 109, 0, 0.5);
+}
+
+/* CARTE DES PLATS */
+
+#carte {
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+.plats article {
+    background: var(--fond-secondaire);
+    color: var(--blanc);
+    border: 1px solid rgba(255, 109, 0, 0.2);
+}
+
+.plats h3 {
+    color: var(--blanc);
+}
+
+.plats p {
+    color: var(--texte-secondaire);
+}
+
+.plats strong {
+    color: var(--braise);
+}
+
+/* FILTRES */
+
+.filtre {
+    border-color: var(--orange);
+    color: var(--orange);
+    background: transparent;
+}
+
+.filtre:hover,
+.filtre.actif {
+    background: var(--degrade-feu);
+    color: white;
+}
+
+/* GALERIE */
+
+#galerie {
+    background: #1D0D08;
+}
+
+/* RESTAURANTS */
+
+#restaurants {
+    background: var(--fond-secondaire);
+}
+
+.restaurant-card {
+    border: 1px solid rgba(255, 109, 0, 0.25);
+}
+
+.restaurant-tag {
+    color: var(--orange);
+}
+
+/* CONTACT */
+
+#contact {
+    background: var(--noir);
+    color: var(--blanc);
+}
+
+.contact-card {
+    background: var(--fond-secondaire);
+    border: 1px solid rgba(255, 109, 0, 0.25);
+}
+
+.contact-general {
+    background: #2B1710;
+    color: white;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #100805;
+    border-top: 2px solid var(--orange);
+}
+
+.footer-brand h3,
+.footer-links a:hover,
+.footer-social a:hover {
+    color: var(--orange);
+}
+
+/* TRANSITIONS */
+
+.plats article,
+.restaurant-card,
+.contact-card,
+.btn {
+    transition: all 0.3s ease;
+}
+
+/* AMELIORATION DE L'ACCUEIL */
+
+.hero-label {
+    color: #FFB300;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #FFFFFF;
+    border: 2px solid #FF6D00;
+    padding: 14px 22px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #FF6D00;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+/* ADAPTATION AUX TELEPHONES */
+
+@media (max-width: 600px) {
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
+
+    .hero-label {
+        letter-spacing: 2px;
+        font-size: 12px;
+    }
+}
+
+.hero-content {
+    animation: apparition 1s ease-out;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hero-buttons .btn {
+    transition: all 0.3s ease;
+}
+
+.hero-buttons .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 109, 0, 0.35);
+}
+/* NOUVEAU DESIGN DES CARTES */
+
+#liste-plats article {
+    background: #24100B;
+    border: 1px solid rgba(255, 109, 0, 0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+/* EFFET AU SURVOL */
+
+#liste-plats article:hover {
+    transform: translateY(-8px);
+    border-color: #FF6D00;
+    box-shadow: 0 12px 30px rgba(255, 61, 0, 0.2);
+}
+
+/* PHOTOS DES PLATS */
+
+#liste-plats article img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+#liste-plats article:hover img {
+    transform: scale(1.06);
+}
+
+/* INFORMATIONS DES PLATS */
+
+#liste-plats .produit-infos {
+    padding: 14px;
+}
+
+#liste-plats .produit-infos h3 {
+    color: #FFFFFF;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+}
+
+#liste-plats .produit-infos p {
+    color: #D6C5B8;
+    min-height: 48px;
+    padding-bottom: 8px;
+    line-height: 1.45;
+}
+
+#liste-plats .produit-infos strong {
+    display: block;
+    color: #FFB300;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+/* ADAPTATION MOBILE */
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: row;
+        min-height: 72px;
+        padding: 8px 5%;
+        gap: 0;
+    }
+
+    .logo img {
+        width: 72px;
+        height: 54px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        width: 46px;
+        height: 46px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 8px;
+        border: 1px solid var(--orange);
+        border-radius: 6px;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--blanc);
+    }
+
+    #navigation-principale {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 5% 12px;
+        background: var(--fond-secondaire);
+        border-bottom: 2px solid var(--orange);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    #navigation-principale.ouverte {
+        display: flex;
+    }
+
+    #navigation-principale a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 15px;
+    }
+
+    #navigation-principale a:last-child {
+        border-bottom: 0;
+    }
+
+    section[id] {
+        scroll-margin-top: 76px;
+    }
+
+    .filtres {
+        margin: 22px 0 30px;
+        gap: 8px;
+    }
+
+    .filtre {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .hero-buttons .btn {
+        display: flex;
+        width: 100%;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #liste-plats article img {
+        height: clamp(180px, 60vw, 230px);
+    }
+
+    .restaurant-image {
+        height: clamp(180px, 55vw, 220px);
+    }
+
+    .restaurant-btn,
+    .maps-btn,
+    .contact-call,
+    .contact-whatsapp {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 500px) {
+    section:not(.hero) {
+        padding: 45px 5%;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+
+    .galerie-item {
+        height: 210px;
+    }
+
+    .lightbox {
+        padding: 16px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 78vh;
+    }
+
+    .fermer-lightbox {
+        top: 8px;
+        right: 12px;
+    }
+}
+
+/* Ajustements mobiles sans modifier la mise en page ordinateur */
+@media (max-width: 768px) {
+    section:not(.hero) {
+        padding: 48px 5%;
+    }
+
+    section h2 {
+        font-size: clamp(24px, 4.5vw, 30px);
+    }
+
+    .plats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(10px, 2.5vw, 18px);
+    }
+
+    #liste-plats article {
+        min-width: 0;
+    }
+
+    #liste-plats article img {
+        height: clamp(110px, 32vw, 180px);
+        object-fit: cover;
+    }
+
+    #liste-plats .produit-infos {
+        padding: clamp(9px, 2vw, 14px);
+    }
+
+    #liste-plats .produit-infos h3 {
+        padding: 0 0 5px;
+        font-size: clamp(13px, 2.4vw, 17px);
+        overflow-wrap: anywhere;
+    }
+
+    #liste-plats .produit-infos p {
+        min-height: 0;
+        padding: 0 0 6px;
+        font-size: clamp(11px, 1.8vw, 13px);
+        overflow-wrap: anywhere;
+    }
+
+    #liste-plats .produit-infos strong {
+        font-size: clamp(13px, 2vw, 16px);
+    }
+
+    .galerie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(8px, 2vw, 14px);
+    }
+
+    .galerie-item {
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .galerie-item img {
+        object-fit: cover;
+    }
+
+    .restaurants-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(10px, 2.5vw, 18px);
+    }
+
+    .restaurant-card {
+        min-width: 0;
+    }
+
+    .restaurant-image {
+        height: clamp(110px, 28vw, 170px);
+    }
+
+    .restaurant-info {
+        padding: clamp(10px, 2vw, 16px);
+    }
+
+    .restaurant-tag {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .restaurant-info h3 {
+        margin: 8px 0;
+        font-size: clamp(14px, 2.4vw, 18px);
+        overflow-wrap: anywhere;
+    }
+
+    .restaurant-info p {
+        font-size: clamp(11px, 1.8vw, 13px);
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .restaurant-info h4 {
+        margin: 14px 0 8px;
+        font-size: 14px;
+    }
+
+    .restaurant-btn,
+    .maps-btn {
+        min-height: 42px;
+        padding: 8px 6px;
+        font-size: clamp(10px, 1.7vw, 13px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .carte-intro,
+    .galerie-intro,
+    .restaurants-intro,
+    .contact-intro {
+        margin-bottom: 24px;
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 500px) {
+    section:not(.hero) {
+        padding: 40px 4%;
+    }
+
+    #liste-plats article img {
+        height: clamp(100px, 31vw, 145px);
+    }
+
+    .galerie-item {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (max-width: 360px) {
+    .restaurants-container {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-image {
+        height: 150px;
+    }
+}
